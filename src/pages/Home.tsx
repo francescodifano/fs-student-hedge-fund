@@ -1,0 +1,130 @@
+import { Link } from 'react-router-dom'
+import { asset as A } from '../lib/asset'
+import Container from '../components/Container'
+import Button from '../components/Button'
+import StatBlock from '../components/StatBlock'
+import { usePageTitle } from '../lib/usePageTitle'
+
+const DEPT_CARDS = [
+  {
+    name: 'Index Construction',
+    to: '/index-construction',
+    desc: 'Translating sector research into investable indices through rigorous methodology, transparent selection criteria, and systematic rebalancing.',
+  },
+  {
+    name: 'Hedge Fund',
+    to: '/hedge-fund',
+    desc: 'Multi-strategy fund combining discretionary and systematic approaches to generate risk-adjusted returns across market environments.',
+  },
+  {
+    name: 'Derivatives & Trading',
+    to: '/derivatives',
+    desc: 'Active trading strategies and derivatives-based approaches with a focus on risk management, execution, and market microstructure.',
+  },
+  {
+    name: 'Quant',
+    to: '/quant',
+    desc: 'Systematic investment strategies built on rigorous research, quantitative modelling, and data-driven analysis across asset classes.',
+  },
+  {
+    name: 'Media & Community',
+    to: '/social',
+    desc: 'Building the FSHF brand, growing our network, and connecting our work with partners, sponsors, and future members.',
+  },
+]
+
+export default function Home() {
+  usePageTitle()
+  return (
+    <>
+      {/* Hero */}
+      <section className="container-page pt-12 md:pt-16">
+        <div className="grid gap-6 md:grid-cols-[1.25fr_1fr] md:items-end">
+          <h1 className="font-display text-display text-navy">
+            Discipline
+            <br />
+            <span className="font-normal">meets </span>
+            <span className="font-bold">Ambition</span>
+          </h1>
+          <p className="text-lead text-navy/80">
+            FS Student Hedge Fund is a student-managed investment fund at Frankfurt School, applying rigorous
+            analysis and institutional-grade investment strategies to generate long-term returns.
+          </p>
+        </div>
+      </section>
+      <div className="container-page mt-8 md:mt-12">
+        <img
+          src={A('home-1.png')}
+          alt=""
+          className="h-[34vw] max-h-[480px] min-h-[200px] w-full object-cover"
+          fetchPriority="high"
+        />
+      </div>
+
+      {/* One team, one mission + stats + team photo */}
+      <section className="container-page py-16 md:py-24">
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+          <div>
+            <h2 className="font-display text-h1 font-bold text-navy">
+              One Team.
+              <br />
+              One Mission.
+            </h2>
+            <p className="mt-6 text-lead text-navy/80">
+              FS Student Hedge Fund is Frankfurt School's student-managed investment initiative; a selective team
+              operating across three departments: Hedge Fund, Trading &amp; Derivatives, and Index Construction.
+              Together, we apply institutional-grade strategies to real markets — from developing macro theses and
+              managing derivative portfolios to constructing structured indices in collaboration with industry
+              partners.
+            </p>
+            <div className="mt-10 grid grid-cols-3 gap-6">
+              <StatBlock value="100+" label="Members" />
+              <StatBlock value="5+" label="Departments" />
+              <StatBlock value="1" label="Vision" />
+            </div>
+          </div>
+          <img
+            src={A('home-3.jpg')}
+            alt="The FS Student Hedge Fund team"
+            className="aspect-[4/3] w-full object-cover"
+            loading="lazy"
+          />
+        </div>
+      </section>
+
+      {/* Departments */}
+      <section className="bg-mist py-16 md:py-24">
+        <Container>
+          <h2 className="font-display text-h1 font-bold text-navy">Our Departments</h2>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {DEPT_CARDS.map((c) => (
+              <Link
+                key={c.to}
+                to={c.to}
+                className="group flex flex-col justify-between border border-navy/10 bg-white p-7 transition-colors hover:border-navy/30"
+              >
+                <div>
+                  <h3 className="font-display text-h3 font-bold text-navy">{c.name}</h3>
+                  <p className="mt-3 text-navy/70">{c.desc}</p>
+                </div>
+                <span className="mt-6 inline-flex items-center gap-2 font-sans font-extrabold text-navy transition-transform group-hover:translate-x-1">
+                  Learn more <span aria-hidden>→</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* CTA */}
+      <section className="bg-navy text-white">
+        <Container className="flex flex-col items-start gap-8 py-16 md:flex-row md:items-center md:justify-between md:py-24">
+          <h2 className="font-display text-h1 font-bold">Be Where Talent Starts.</h2>
+          <Button to="/contact" variant="light">
+            Contact us
+          </Button>
+        </Container>
+      </section>
+    </>
+  )
+}
