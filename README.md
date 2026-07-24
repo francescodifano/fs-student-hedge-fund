@@ -1,67 +1,19 @@
-# FSHF LaTeX Package — README
+# FS Student Hedge Fund website
 
-Publication-ready LaTeX for the three FS Student Hedge Fund research papers, sharing one house style. Content is the final text of each paper; layout is uniform across all three.
+Source of https://fs-student-hedgefund.com, the website of the FS Student Hedge Fund, a student initiative of Frankfurt School of Finance & Management.
 
-## Contents
+## Stack
 
-| File | What it is |
-|---|---|
-| `fshf-style.sty` | The shared house style. All layout lives here. |
-| `fshf-commodities.tex` | Commodities Research Paper (32 pp compiled) |
-| `fshf-equity.tex` | Equities Portfolio Research (18 pp compiled) |
-| `fshf-fixed-income.tex` | Fixed Income Portfolio (17 pp compiled) |
-| `FIGURES-MANIFEST.md` | Exact filenames for the chart exports (Equity 10, Fixed Income 5, Commodities none) |
-| `fshf-*.pdf` | Preview PDFs compiled without figures/logo — placeholders show where images will land |
+Vite, React, TypeScript and Tailwind CSS. `.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages on every push to `main`; `.github/workflows/update-performance.yml` records the daily portfolio performance figures.
 
-## How to compile
-
-Engine: **pdfLaTeX**, run **twice** (second pass resolves the table of contents and cross-references):
+## Local development
 
 ```
-pdflatex fshf-commodities.tex
-pdflatex fshf-commodities.tex
+npm install
+npm run dev
+npm run build
 ```
 
-Same for the other two. On Overleaf: upload the `.sty`, the three `.tex`, and a `figures/` folder, set the compiler to pdfLaTeX, and compile — no other configuration. All packages used are standard TeX Live (booktabs, longtable, tabularx, titlesec, fancyhdr, caption, enumitem, xcolor, hyperref, geometry, graphicx).
+## Content
 
-## The Times New Roman decision
-
-The papers are set in Times. Under pdfLaTeX this is provided by **newtx** (the current, complete Times implementation shipped with full TeX Live / Overleaf). The style file falls back automatically to **mathptmx** (the classic Times package, available on even minimal installations) so the documents compile everywhere. The literal Times New Roman `.ttf` from Windows is only loadable under XeLaTeX/LuaLaTeX; the brief specifies pdfLaTeX, so the newtx route is the correct, visually equivalent implementation — this is the one deliberate interpretation of the font requirement, documented here as required.
-
-## Figures
-
-Every figure slot is a guarded `\fshffig{...}` call: if `figures/<name>.png` exists it is embedded at uniform width; if not, the document still compiles and prints a labelled placeholder box. Export the charts from the source documents unchanged, name them per `FIGURES-MANIFEST.md`, drop them into `figures/`, recompile — done. Optionally add `figures/fshf-logo.png` for the title pages (also guarded).
-
-## Typesetting a fourth paper in the house style
-
-```latex
-\documentclass[11pt,a4paper]{article}
-\usepackage{fshf-style}
-\SetFshfShortTitle{Short Title for the Running Header}
-
-\begin{document}
-\makefshftitle{Full Paper Title}%
-{Asset class / subtitle line}%
-{Author One, Author Two \& Author Three}%
-{1 January 2027}%
-{Optional small note line, or \relax for none}
-
-\setcounter{tocdepth}{2}
-\tableofcontents
-\clearpage
-
-\section{First Section}
-Body text...
-\end{document}
-```
-
-House patterns to reuse:
-
-- **Tables** — booktabs only (`\toprule`/`\midrule`/`\bottomrule`, no vertical rules), caption **above** via `\caption{...}` as the first thing in the `table` environment (renders as "Table N: ..."), headers wrapped in `\tabh{...}`, column types `P{width}` (left, wrapped), `Q{width}` (right), `L`/`R` (auto-width via `tabularx`). Source line after the table body: `\fshfsource{Sources: ...}`.
-- **Page-spanning tables** — use `longtable` with the same rules (see the allocation table in `fshf-commodities.tex` for the pattern, including repeated headers via `\endhead`).
-- **Figures** — `\fshffig{filename.png}{Caption}{Source line or \relax}`.
-- **Reference lists** — `\begin{fshfreferences} \item ... \end{fshfreferences}` (hanging indent, titled "References"), or `\begin{fshfreferences*}{Custom Title} ... \end{fshfreferences*}`. No biblatex.
-- **Headings** — `\section`/`\subsection`/`\subsubsection`; a fourth level (`\paragraph`) is styled as a numbered display heading for x.y.z.w structures.
-- **Special characters** — escape `% & $ # _` in body text; use `\(\sim\)` for ~, `$\times$`, `$\rightarrow$`, `\checkmark`.
-
-The accent color is `fshfaccent` (deep navy) — used for section titles, the header rule, links, and title-page rules. Change it once in the `.sty` to restyle everything.
+Published research papers are in `public/papers/`; site data is in `src/data/` and `src/lib/`.
