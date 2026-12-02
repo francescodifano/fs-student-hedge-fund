@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-01T08:52:13.321Z",
+  "updated_at": "2026-12-02T09:15:27.838Z",
   "inception_date": "2026-06-25",
   "headline": {
     "EUR": {
-      "day_pct": 0.8,
-      "week_pct": 1.7,
-      "month_pct": -1.39,
-      "since_inception_pct": -0.05
+      "day_pct": 0.45,
+      "week_pct": 0.72,
+      "month_pct": -0.76,
+      "since_inception_pct": 0.4
     },
     "USD": {
-      "day_pct": 0.49,
-      "week_pct": 1.37,
-      "month_pct": -3.67,
-      "since_inception_pct": -3.93
+      "day_pct": 0.28,
+      "week_pct": 0.77,
+      "month_pct": -3.19,
+      "since_inception_pct": -3.66
     }
   },
   "series": [
@@ -580,6 +580,11 @@
       "date": "2026-12-01",
       "EUR": -0.05,
       "USD": -3.93
+    },
+    {
+      "date": "2026-12-02",
+      "EUR": 0.4,
+      "USD": -3.66
     }
   ]
 }
