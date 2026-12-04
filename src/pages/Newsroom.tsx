@@ -22,6 +22,9 @@ import { NEXT_EVENT_UNTIL, isUpcoming } from '../lib/nextEvent'
 // `linkUntil`: the link button disappears from that moment on (a sign-up form that closes before the event).
 // The Business Forum recap poster is the team's own design, resized to the
 // poster format of the other cards and otherwise unchanged.
+// 4 Dec 2026: TEDxFS and the FS Student Hedge Fund co-host a fireside chat on 9 Dec. The organisers' poster is
+// padded at the bottom with its own background colour to the proportions of the other cards, otherwise
+// unchanged. The sign-up button goes when the talk starts.
 type NewsEvent = {
   title: string
   pastTitle?: string
@@ -43,6 +46,23 @@ type NewsEvent = {
 }
 
 const EVENTS: NewsEvent[] = [
+  {
+    title: 'Beyond Long-Only',
+    poster: 'tedxfs-beyond-long-only.jpg',
+    posterAlt: 'Poster for Beyond Long-Only, a conversation on markets and hedge funds by TEDxFS and FS Student Hedge Fund, 9 December 2026',
+    date: { month: 'Dec', day: '9' },
+    details: [
+      ['When', 'Wednesday 9 December 2026, 18:30 to 20:00'],
+      ['Where', 'Room S 3.02, Frankfurt School'],
+      ['Organised by', 'TEDxFS and FS Student Hedge Fund'],
+      ['Format', 'A fireside chat on markets and hedge funds, followed by a social gathering to network'],
+      ['Speaker', 'Robin Ravel, Director at Prime Capital AG, with nearly a decade of experience across Frankfurt, Paris and Chicago, including AXA Investment Managers and Typhon Capital Management'],
+    ],
+    until: '2026-12-10T00:00:00+01:00',
+    contact: false,
+    link: { href: 'https://forms.cloud.microsoft/e/RBmcnwX0ze', label: 'Sign up' },
+    linkUntil: '2026-12-09T18:30:00+01:00',
+  },
   {
     title: 'Charity Photo Day',
     date: { month: 'Dec', day: '4' },
