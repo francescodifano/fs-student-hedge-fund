@@ -2,13 +2,15 @@ name: Update Portfolio Performance
 
 on:
   schedule:
-    # 19:00 UTC, Monday to Friday, which is 21:00 German summer time and 20:00
+    # 19:17 UTC, Monday to Friday, which is 21:17 German summer time and 20:17
     # German winter time. Well after every European close in the book, and it
-    # leaves eleven hours of headroom before a delayed run could reach the six
-    # hour attribution offset in the script. GitHub delays scheduled runs under
-    # load, and 21:00 UTC left only three hours, which has already been
-    # exceeded once.
-    - cron: '0 19 * * 1-5'
+    # leaves nearly eleven hours of headroom before a delayed run could reach
+    # the six hour attribution offset in the script. GitHub delays scheduled
+    # runs under load, and 21:00 UTC left only three hours, which has already
+    # been exceeded once. The minute is off the hour on purpose: GitHub's
+    # documentation names the start of every hour as a high load time, when
+    # scheduled runs can be delayed or dropped, and advises another minute.
+    - cron: '17 19 * * 1-5'
   workflow_dispatch:
     inputs:
       force:
